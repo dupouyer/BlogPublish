@@ -13,8 +13,10 @@ if (scope !== 'docs') {
   pnpm('run', 'lint-md');
   pnpm('run', 'check');
   if (scope === 'all') pnpm('run', 'lint');
-  const tests = ['src', 'tests'].flatMap(dir =>
-    readdirSync(dir, { recursive: true }).filter(path => path.endsWith('.test.ts')).map(path => dir + '/' + path)
+  const tests = ['src', 'tests'].flatMap((dir) =>
+    readdirSync(dir, { recursive: true })
+      .filter((path) => path.endsWith('.test.ts'))
+      .map((path) => dir + '/' + path),
   );
   if (!tests.length) throw new Error('No tests discovered');
   pnpm('exec', 'tsx', '--test', ...tests.sort());
