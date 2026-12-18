@@ -93,22 +93,20 @@ Astro 7.4.7 要求 Node >= 22.23.4；仓库和站点的 `.nvmrc` 固定 Node 22.
 ```bash
 cd Site/astro-koharu
 pnpm install --frozen-lockfile
-pnpm lint-md
-pnpm check
-pnpm build
+pnpm verify
 ```
 
 `pnpm install --frozen-lockfile` 是本地检查，不修改 Cloudflare 当前的安装命令或锁文件。当前环境安装失败时保留实际原因，不悄悄改成更新依赖来绕过它。
 
 | 变更范围 | 检查 |
 | --- | --- |
-| 仅根目录规范 / Skill 文档 | 检查 Markdown、文档链接、路径、示例与 Schema / 配置 / 脚本的一致性；`git diff --check`。无须完整站点构建 |
-| 文章 / 图片 / 分类 | 上述站点检查；本地链接和图片存在；目标文章、分类页、目录、公式和代码块预览 |
-| 站点代码 / 构建配置 | 上述站点检查，加 `pnpm lint`，再运行与改动相关的已有测试 |
+| 仅根目录规范 / Skill 文档 | `pnpm verify docs` 检查已跟踪差异，另行 检查 Markdown、文档链接、路径、示例与 Schema / 配置 / 脚本的一致性；`git diff --check`。无须完整站点构建 |
+| 文章 / 图片 / 分类 | `pnpm verify content`（Markdown、类型、测试、构建）；本地链接和图片存在；目标文章、分类页、目录、公式和代码块预览 |
+| 站点代码 / 构建配置 | `pnpm verify`（含前述检查及 `pnpm lint`） |
 
 现有 `pnpm lint-md` 检查内容目录，不覆盖根目录规范或 Skill。使用 Markdown CLI 定向检查改动的文档；不要对整个仓库运行自动修复来顺带格式化其他文件。
 
-当前没有 `pnpm verify` 统一入口或仓库级验证 Workflow，PR 创建不会自动添加它们。遇到全量 lint / typecheck 的历史失败，记录命令、错误和与本次变更的关系，不宣称检查通过；本次引入的问题必须修复。
+本地默认比较 HEAD 与工作区，未跟踪的新文件需另查。CI 使用 VERIFY_BASE 指定比较基线。遇到全量 lint / typecheck 的历史失败，记录命令、错误和与本次变更的关系，不宣称检查通过；本次引入的问题必须修复。
 
 ## PR 与网页审阅
 

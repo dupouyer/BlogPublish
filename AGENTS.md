@@ -54,7 +54,7 @@
 - `draft: true` 会被 `astro build` 过滤，包括 Cloudflare Preview。分支预览也可能公开访问，不要提交私人聊天、凭据或未经授权的素材。
 - 依照用户授权完成分支、提交和 PR；默认让用户审阅后决定合并。用户明确授权合并或发布时再执行，先检查构建状态。
 - 未经任务要求，不修改 Cloudflare Dashboard、部署脚本、`wrangler.jsonc`、目录结构、主题上游更新设置、锁文件、分析与评论服务，也不新增第二套部署入口。
-- 本轮与常规写稿使用现有验证命令；不要假设存在 `pnpm verify` 或 GitHub 验证工作流。
+- 在站点目录按 PUBLISHING.md 的变更范围运行 `pnpm verify`。检查结果和预览审阅分别记录。
 
 ## 完成标准
 

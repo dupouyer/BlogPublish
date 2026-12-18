@@ -3,6 +3,7 @@
   "type": "module",
   "version": "2.6.3",
   "scripts": {
+    "verify": "node scripts/verify.mjs",
     "dev": "astro dev",
     "generate:lqips": "npx tsx src/scripts/generateLqips.ts",
     "generate:similarities": "npx tsx src/scripts/generateSimilarities.ts",
