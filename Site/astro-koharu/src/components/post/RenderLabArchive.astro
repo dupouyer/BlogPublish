@@ -1,0 +1,61 @@
+---
+import { displayDate } from '@lib/date';
+import { encodeSlug } from '@lib/route';
+import type { BlogPost } from 'types/blog';
+
+interface Props {
+  posts: BlogPost[];
+}
+
+const { posts } = Astro.props;
+---
+
+<section aria-label="渲染实验" class="lab-archive">
+  {posts.map(({ data, id }, index) => {
+    const article = `/post/${encodeSlug(data.link ?? id)}`;
+    const issue = String(posts.length - index).padStart(2, '0');
+    return (
+      <article>
+        {data.cover && (
+          <a class="scene" href={data.labPath ?? article} data-astro-reload aria-label={`${data.labPath ? '进入实验' : '阅读文章'} · ${data.title}`}>
+            <img src={data.cover} alt="" width="800" height="450" loading="lazy" />
+          </a>
+        )}
+        <div class="summary">
+          <div class="meta text-muted-foreground">
+            <span class="text-primary">实验 {issue}</span>
+            <time datetime={data.date.toISOString()}>{displayDate.date(data.date)}</time>
+          </div>
+          <h2><a href={article} class="hover:text-primary">{data.title}</a></h2>
+          {data.description && <p class="text-muted-foreground">{data.description}</p>}
+          <div class="links">
+            {data.labPath && <a class="start" data-astro-reload href={data.labPath}>进入实验</a>}
+            <a href={article} class="text-primary">阅读实现 →</a>
+          </div>
+        </div>
+      </article>
+    );
+  })}
+</section>
+
+<style>
+  .lab-archive { padding: clamp(1rem, 2.2vw, 2rem); }
+  article { display: grid; gap: clamp(1.15rem, 2vw, 1.8rem); align-items: center; grid-template-columns: minmax(0, 1fr) minmax(0, 1.23fr); }
+  article + article { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+  .scene { display: block; border-radius: .9rem; overflow: hidden; }
+  .scene img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+  .meta, .links { display: flex; align-items: center; flex-wrap: wrap; }
+  .meta { gap: 1rem; font-size: .83rem; font-variant-numeric: tabular-nums; }
+  .meta span { letter-spacing: .06em; font-weight: 650; }
+  h2 { font-size: clamp(1.2rem, 1.5vw, 1.55rem); font-weight: 700; margin: .5rem 0; line-height: 1.45; text-wrap: balance; }
+  p { line-height: 1.8; font-size: .95rem; }
+  .links { gap: 1.3rem; margin-top: 1.2rem; font-weight: 600; font-size: .94rem; }
+  .links a { display: inline-flex; align-items: center; min-height: 42px; }
+  .start { background: #ffad71; color: #2e1b0f; border-radius: 3rem; padding: .5rem 1.12rem; gap: .55rem; }
+  .start::before { content: ''; border: .36rem solid transparent; border-left: .55rem solid currentColor; border-right: 0; }
+  .start:hover { background: #ffbf8e; color: #241605; }
+  @media (max-width: 1000px) {
+    article { grid-template-columns: minmax(0, 1fr); }
+    .scene img { aspect-ratio: 16 / 9; }
+  }
+</style>

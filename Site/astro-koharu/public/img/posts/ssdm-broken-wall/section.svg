@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="334" viewBox="0 0 720 334" role="img" aria-labelledby="t d">
+  <title id="t">剥落灰泥剖面</title>
+  <desc id="d">斜视线从断口下方穿过高度 28 毫米的空气，击中 22 毫米的基层。另一条视线先撞到 40 毫米的灰泥顶面。</desc>
+  <defs>
+    <pattern id="hatch" patternUnits="userSpaceOnUse" width="12" height="12"><path stroke="#713b25" opacity=".25" d="M0 12 12 0"/></pattern>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 6 3 0 6Z" fill="#ab4a25"/></marker>
+  </defs>
+  <rect width="720" height="334" rx="15" fill="#f6f3ec"/>
+  <g font-family="system-ui,sans-serif" font-size="20" fill="#272a27">
+    <path d="M91 289V29m-7 9 7-10 7 10M91 282H680" fill="none" stroke="#504f47" stroke-width="2"/>
+    <text x="15" y="36" font-size="17">z / mm</text>
+    <g text-anchor="end" font-variant-numeric="tabular-nums">
+      <text x="75" y="89">40</text><text x="75" y="129">32</text>
+      <text x="75" y="179">22</text><text x="75" y="289">0</text>
+    </g>
+    <path d="M83 82H344M83 122H344M83 172H130" stroke="#797871" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <path fill="#d49a76" d="M122 172H655V282H122Z"/>
+    <path fill="url(#hatch)" d="M122 172H655V282H122Z"/>
+    <path fill="#83afa8" d="M340 82H655V172H612L576 122H340Z"/>
+    <path d="M340 82H655M340 122H576L612 172M122 172H655" stroke="#354940" stroke-width="2" fill="none"/>
+    <path d="M174 30 395 172M440 30 521 82" marker-end="url(#arrow)" fill="none" stroke="#ab4a25" stroke-width="3"/>
+    <g fill="#ab4a25" stroke="#f6f3ec" stroke-width="2">
+      <circle cx="348.3" cy="142" r="6"/><circle cx="395" cy="172" r="6.5"/><circle cx="521" cy="82" r="6.5"/>
+    </g>
+    <text x="189" y="28" fill="#923615">穿过空腔</text>
+    <text x="514" y="47" fill="#923615">先碰到灰泥</text>
+    <text x="494" y="110" text-anchor="middle" font-weight="600">灰泥</text>
+    <text x="378" y="153" font-size="19">28 mm · 空气</text>
+    <text x="388" y="232" text-anchor="middle" font-weight="600">基层（砖与砂浆）</text>
+    <text x="654" y="312" text-anchor="end" font-size="17">墙面基准</text>
+  </g>
+</svg>

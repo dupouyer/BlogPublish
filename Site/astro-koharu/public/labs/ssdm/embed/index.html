@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>加载破墙置换实验</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#211c17;font-family:system-ui,sans-serif;color:white}
+  a{display:flex;flex-direction:column;justify-content:end;align-items:start;gap:12px;height:100vh;padding:clamp(20px,5vw,44px);color:inherit;text-decoration:none;background:linear-gradient(180deg,transparent 38%,#130f0a22 54%,#130f0ae8),url(/img/posts/ssdm-broken-wall/cover.webp) 42% center/cover}
+  a:focus-visible{outline:3px solid #ffad6f;outline-offset:-4px}
+  span{display:inline-flex;align-items:center;gap:10px;border-radius:30px;padding:12px 22px;background:#fff8ed;color:#231d16;font-size:16px;font-weight:650;transition:background .2s}
+  span:before{content:"";border:7px solid transparent;border-left:11px solid currentColor;border-right:0}
+  a:hover span,a:focus-visible span{background:#ffad6f}
+  small{font-size:13px;line-height:1.6;letter-spacing:.03em;text-shadow:0 1px 4px #080706}
+</style>
+</head>
+<body>
+<a href="/labs/ssdm/?view=lip" target="_self" onclick="location.replace(this.href);return false">
+  <span>启动白模对照</span>
+  <small>翘边 · 16 cm　/　WebGL 2　/　约 12 MB</small>
+</a>
+</body>
+</html>

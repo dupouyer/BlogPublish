@@ -13,6 +13,7 @@ export interface BlogSchema {
   collection?: string[];
   prerequisites?: string[];
   interactive?: boolean;
+  labPath?: string;
   learningOutcome?: string;
   difficulty?: '入门' | '进阶' | '深入';
   readingMinutes?: number;
