@@ -38,6 +38,7 @@ const blogCollection = defineCollection({
       collection: articleCollectionsSchema.optional(),
       prerequisites: z.array(z.string()).optional(),
       interactive: z.boolean().optional(),
+      labPath: z.string().startsWith('/labs/').optional(),
       learningOutcome: z.string().optional(),
       difficulty: z.enum(['入门', '进阶', '深入']).optional(),
       readingMinutes: z.number().int().positive().optional(),

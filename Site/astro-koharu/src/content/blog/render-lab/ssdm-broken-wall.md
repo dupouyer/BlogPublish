@@ -8,6 +8,7 @@ tags: [Rendering, Shader, WebGL, SSDM]
 categories: [渲染实验室]
 catalog: true
 interactive: true
+labPath: /labs/ssdm/
 difficulty: 进阶
 learningOutcome: "能分辨着色与可见性变化，用分层高度场表达翘边，并核对斜视时的跳层率和采样代价。"
 draft: false
