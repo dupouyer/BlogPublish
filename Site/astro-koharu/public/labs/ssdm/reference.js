@@ -159,7 +159,7 @@ export function makeReference(gl,images){
     }finally{gl.bindBuffer(gl.ARRAY_BUFFER,saved)}
     return {wallVAO,lip,rim}
   }
-  return function render(program,sheet=0){
+  return function render(_program,sheet=0){
     // Program and uniforms are already active. EBO binding belongs to the VAO.
     const saved=gl.getParameter(gl.VERTEX_ARRAY_BINDING)
     try{

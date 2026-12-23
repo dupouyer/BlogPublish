@@ -149,7 +149,7 @@ const tests=[
   ['brick',34,14,225,35,550,37],
   ['joint-grazing',68,9,690,35,550,37]
 ]
-function pose([name,yaw,pitch,d,x,y,z],f,moving,scale=1) {
+function pose([,yaw,pitch,d,x,y,z],f,moving,scale=1) {
   // 0.24 degree orbit plus a 1.2% dolly, interpolated in camera space.
   const q=f/(count-1)-.5
   d*=1-.012*q

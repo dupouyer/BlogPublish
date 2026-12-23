@@ -119,7 +119,7 @@ featuredSeries:
     cover: /img/posts/ssdm-broken-wall/rain.webp
     enabled: true
     icon: ri:flask-line
-    highlightOnHome: false
+    highlightOnHome: true # 首页仅展示专栏最新一期
 
 # =============================================================================
 # Social Links
