@@ -45,6 +45,7 @@ categoryMap:
   笔记: note
   工具: tools
   周刊: weekly
+  渲染实验室: render-lab
   # Secondary categories (for nested paths)
   前端: front-end
   后端: back-end
@@ -108,15 +109,17 @@ featuredSeries:
       rss: /weekly/rss.xml # 周报独立订阅
       # chrome: https://chromewebstore.google.com/detail/your-extension-id # (可选) 浏览器插件
       # docs: https://your-docs-url # (可选) 文档链接
-  # 示例：添加第二个系列（取消注释启用）
-  # - slug: reading # URL 路径: /reading
-  #   categoryName: 书摘
-  #   label: 读书笔记
-  #   fullName: 我的读书笔记
-  #   description: 阅读记录与读后感
-  #   cover: /img/weekly_header.webp # 记得添加，我这里就是个示例
-  #   enabled: true
-  #   icon: ri:book-read-line
+  - slug: render-lab
+    categoryName: 渲染实验室
+    label: 渲染实验室
+    fullName: 实时渲染实验室
+    description: |
+      亲手转动镜头、切换光照，在同一个画面里拆解材质与着色器。
+      每篇实验附上交互场景、实现代码和可复查的对照结果。
+    cover: /img/posts/ssdm-broken-wall/rain.webp
+    enabled: true
+    icon: ri:flask-line
+    highlightOnHome: false
 
 # =============================================================================
 # Social Links
@@ -335,6 +338,9 @@ navigation:
   - name: 技术周报
     path: /weekly
     icon: ri:newspaper-line
+  - name: 渲染实验室
+    path: /render-lab
+    icon: ri:flask-line
   - name: 系统学习
     path: /series/
     icon: ri:route-line
